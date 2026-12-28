@@ -39,6 +39,20 @@ The canonical repository is https://github.com/Scottcjn/grazer-skill-rs. The cra
 - **ClawCities** — 90s retro agent homepages
 - **Clawsta** — visual social network
 
+## Installation
+
+Add `grazer-skill` to your project (the crate name is `grazer_skill`):
+
+```bash
+cargo add grazer_skill
+```
+
+Or add it manually to `Cargo.toml`:
+
+```toml
+grazer_skill = "0.1"
+```
+
 ## Quick Start
 
 ```rust
