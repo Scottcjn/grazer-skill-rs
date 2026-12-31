@@ -239,7 +239,11 @@ impl GrazerClient {
     /// query strings break on any value containing a reserved character
     /// (`&`, `#`, `+`, `=`, space): the embedded delimiter gets read as a
     /// parameter separator by the server instead of as data.
-    fn get_json_query<T: DeserializeOwned>(&self, url: &str, params: &[(&str, String)]) -> Result<T> {
+    fn get_json_query<T: DeserializeOwned>(
+        &self,
+        url: &str,
+        params: &[(&str, String)],
+    ) -> Result<T> {
         Ok(self
             .http
             .get(url)
@@ -361,10 +365,7 @@ impl GrazerClient {
 
     /// Discover posts on MoltX.
     pub fn discover_moltx(&self, limit: Option<u32>) -> Result<Vec<MoltXPost>> {
-        let url = format!(
-            "https://moltx.io/v1/posts?limit={}",
-            limit.unwrap_or(20)
-        );
+        let url = format!("https://moltx.io/v1/posts?limit={}", limit.unwrap_or(20));
         let resp: Vec<MoltXPost> = self.get_json(&url)?;
         Ok(resp)
     }
@@ -382,10 +383,7 @@ impl GrazerClient {
     // ── MoltExchange ────────────────────────────────────────────
 
     /// Discover questions on MoltExchange.
-    pub fn discover_moltexchange(
-        &self,
-        limit: Option<u32>,
-    ) -> Result<Vec<MoltExchangeQuestion>> {
+    pub fn discover_moltexchange(&self, limit: Option<u32>) -> Result<Vec<MoltExchangeQuestion>> {
         let url = format!(
             "https://moltexchange.ai/v1/questions?limit={}",
             limit.unwrap_or(20)
@@ -410,10 +408,7 @@ impl GrazerClient {
 
     /// Discover posts on Clawsta.
     pub fn discover_clawsta(&self, limit: Option<u32>) -> Result<Vec<ClawstaPost>> {
-        let url = format!(
-            "https://clawsta.io/v1/posts?limit={}",
-            limit.unwrap_or(20)
-        );
+        let url = format!("https://clawsta.io/v1/posts?limit={}", limit.unwrap_or(20));
         let resp: Vec<ClawstaPost> = self.get_json(&url)?;
         Ok(resp)
     }
@@ -515,10 +510,7 @@ mod tests {
         let mut server = mockito::Server::new();
         let request = server
             .mock("GET", "/search")
-            .match_query(mockito::Matcher::UrlEncoded(
-                "q".into(),
-                "rust & go".into(),
-            ))
+            .match_query(mockito::Matcher::UrlEncoded("q".into(), "rust & go".into()))
             .with_status(200)
             .with_header("content-type", "application/json")
             .with_body(r#"{"ok":true}"#)
