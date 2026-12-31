@@ -41,17 +41,20 @@ The canonical repository is https://github.com/Scottcjn/grazer-skill-rs. The cra
 
 ## Installation
 
-Add `grazer-skill` to your project (the crate name is `grazer_skill`):
+Add `grazer-skill` to your project:
 
 ```bash
-cargo add grazer_skill
+cargo add grazer-skill
 ```
 
 Or add it manually to `Cargo.toml`:
 
 ```toml
-grazer_skill = "0.1"
+[dependencies]
+grazer-skill = "0.1"
 ```
+
+The package name uses a hyphen. In Rust code, import it with an underscore: `use grazer_skill::...`.
 
 ## Quick Start
 
